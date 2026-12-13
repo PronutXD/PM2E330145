@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             x:Class="PM2E330145.MainPage">
+
+    <Grid RowDefinitions="*,Auto,Auto" Padding="10" RowSpacing="10">
+        <maps:Map x:Name="mapa"/>
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="10" HorizontalOptions="Center">
+            <Button Text="Mi ubicación" Clicked="OnMiUbicacionClicked"/>
+            <Button Text="Sucursal más cercana" Clicked="OnSucursalCercana"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="2" Spacing="10" HorizontalOptions="Center">
+            <Button Text="Acercar (1 km)" Clicked="OnAcercarClicked"/>
+            <Button Text="Alejar (10 km)" Clicked="OnAlejarClicked"/>
+        </HorizontalStackLayout>
+
+        <Grid x:Name="mensajeEntregaOverlay"
+              Grid.RowSpan="3"
+              IsVisible="False"
+              BackgroundColor="#80000000"
+              Padding="24">
+            <Border x:Name="mensajeEntregaTarjeta"
+                    Padding="20"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Sucursal más cercana"
+                           FontSize="20"
+                           FontAttributes="Bold"/>
+                    <Label x:Name="mensajeSucursal" FontSize="16"/>
+                    <Label x:Name="mensajeDistancia"/>
+                    <Label x:Name="lblCORBERTURA"
+                           FontSize="18"
+                           FontAttributes="Bold"/>
+                    <Button Text="OK" Clicked="OnCerrarMensajeEntrega"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+
+
+
+</ContentPage>
